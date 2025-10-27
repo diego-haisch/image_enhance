@@ -10,6 +10,7 @@ import requests
 from PIL import Image
 from io import BytesIO
 from tqdm import tqdm
+import configparser
 
 # --- Carpetas ---
 input_folder = "data/photos_raw"
@@ -18,7 +19,15 @@ os.makedirs(output_folder, exist_ok=True)
 
 # --- Configura tu API key gratuita de Stability.ai ---
 # Crea una cuenta en https://clipdrop.co/apis y copia tu API key
-CLIPDROP_API_KEY = "3253348483c7831b12fe5939831a080ceb85f81542b7d9c6d5a61928309a63912b66f2c9e2729fbfb9222f9a488f05c1"
+
+# --- Leer configuración ---
+config = configparser.ConfigParser()
+config.read("config.ini")
+
+if "clipdrop" not in config or "api_key" not in config["clipdrop"]:
+    raise RuntimeError("⚠️ No se encontró la API key en config.ini")
+
+CLIPDROP_API_KEY = config["clipdrop"]["api_key"]
 
 
 def remove_background(image_path):
